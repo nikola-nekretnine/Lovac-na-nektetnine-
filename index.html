@@ -4,54 +4,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lovac na nekretnine — Beograd</title>
+<title>Lovac na nekretnine</title>
 <style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color:#182230;background:#f4f6f8}
-*{box-sizing:border-box}body{margin:0}.wrap{max-width:1180px;margin:auto;padding:22px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
-h1{font-size:25px;margin:0 0 5px}.muted{color:#667085;font-size:13px}
-.pill{background:#e8f2ff;color:#175cd3;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700}
-.panel,.stat,.listing{background:white;border:1px solid #e4e7ec;border-radius:14px}
-.panel{padding:16px;margin-bottom:16px}.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+:root{font-family:Arial, sans-serif;color:#182230;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1180px;margin:auto;padding:18px}
+header{margin-bottom:18px}h1{font-size:25px;margin:0 0 5px}.muted,.small{color:#667085;font-size:12px}
+.panel,.stat,.listing{background:white;border:1px solid #e4e7ec;border-radius:13px}
+.panel{padding:15px;margin-bottom:15px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 label{display:block;font-size:12px;color:#475467;margin-bottom:5px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #d0d5dd;border-radius:9px;background:white;font:inherit;font-size:14px}
-button{border:0;border-radius:9px;padding:10px 14px;background:#175cd3;color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#eef2f6;color:#344054}button.danger{background:#fff0f0;color:#b42318}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d0d5dd;border-radius:8px;background:white;font:inherit;font-size:14px}
+button{border:0;border-radius:8px;padding:10px 13px;background:#175cd3;color:white;font-weight:bold;cursor:pointer}
+.secondary{background:#eef2f6;color:#344054!important}.danger{background:#fff0f0;color:#b42318}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.stat{padding:14px}.stat strong{font-size:24px;display:block}.stat span{font-size:12px;color:#667085}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+.stat{padding:13px}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:#667085}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.listing{padding:15px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:start}
-.price{font-size:20px;font-weight:800}.tag{font-size:11px;padding:5px 8px;border-radius:99px;background:#ecfdf3;color:#027a48;font-weight:700}
+.listing{padding:15px}.topline{display:flex;justify-content:space-between;gap:8px}
+.price{font-size:21px;font-weight:800}.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#ecfdf3;color:#027a48}
 .meta{display:flex;gap:12px;flex-wrap:wrap;color:#475467;font-size:13px;margin:10px 0}
-.listing h3{font-size:16px;margin:8px 0}.listing a{color:#175cd3;text-decoration:none;font-size:13px;font-weight:650}
-.empty{text-align:center;padding:35px;color:#667085;background:white;border:1px dashed #cbd5e1;border-radius:14px}
-dialog{border:0;border-radius:15px;max-width:560px;width:calc(100% - 24px);padding:20px;box-shadow:0 20px 60px #0003}
+.listing h3{font-size:16px;margin:8px 0}.listing a{color:#175cd3;text-decoration:none;font-size:13px;font-weight:bold}
+.rank{display:inline-block;font-size:12px;font-weight:bold;padding:6px 9px;border-radius:7px;margin:5px 0}
+.great{background:#dcfae6;color:#067647}.check{background:#fff4cc;color:#854d0e}
+.normal{background:#eef2f6;color:#475467}.unknown{background:#f2eaff;color:#6941c6}
+.warning{background:#fff0f0;color:#b42318;padding:8px;border-radius:7px;font-size:12px;margin:7px 0}
+.good{background:#ecfdf3;color:#067647;padding:8px;border-radius:7px;font-size:12px;margin:7px 0}
+.comparison{font-size:12px;color:#667085;margin:4px 0}
+.empty{text-align:center;padding:30px;color:#667085;background:white;border:1px dashed #cbd5e1;border-radius:12px}
+dialog{border:0;border-radius:14px;max-width:620px;width:calc(100% - 20px);padding:18px;max-height:90vh;overflow:auto}
 dialog::backdrop{background:#10182888}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
-.small{font-size:11px;color:#667085;line-height:1.5}
-.portalgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.portalgrid a{display:block;padding:10px;border:1px solid #e4e7ec;border-radius:9px;color:#175cd3;text-decoration:none;font-size:13px;font-weight:650;background:#fff}
-.rank{display:inline-block;font-size:12px;font-weight:750;padding:6px 9px;border-radius:8px;margin:5px 0}
-.rank.great{background:#dcfae6;color:#067647}
-.rank.check{background:#fff4cc;color:#854d0e}
-.rank.normal{background:#eef2f6;color:#475467}
-.rank.unknown{background:#f2eaff;color:#6941c6}
-.comparison{font-size:12px;color:#667085;margin:2px 0 8px}
-@media(max-width:760px){.portalgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.list{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.wrap{padding:14px}}
+.portalgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.portalgrid a{display:block;padding:10px;border:1px solid #e4e7ec;border-radius:8px;color:#175cd3;text-decoration:none;font-size:13px;font-weight:bold}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.list{grid-template-columns:1fr}.portalgrid{grid-template-columns:1fr 1fr}.toolbar{align-items:flex-start;flex-direction:column}.wrap{padding:12px}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header>
-<div><h1>🏠 Lovac na nekretnine</h1><div class="muted">Praćenje povoljnih stanova · Beograd i okolina</div></div>
-<span class="pill">MVP · lokalna verzija</span>
+<h1>🏠 Lovac na nekretnine</h1>
+<div class="muted">Praćenje povoljnih stanova · Beograd i okolina</div>
 </header>
 
 <section class="panel">
 <div class="filters">
-<div><label>Lokacija / naselje</label><input id="area" placeholder="npr. Zemun, Batajnica"></div>
+<div><label>Lokacija / naselje</label><input id="area" placeholder="npr. Zemun"></div>
 <div><label>Maksimalna cena (€)</label><input id="max" type="number" value="200000"></div>
 <div><label>Minimalna površina (m²)</label><input id="minarea" type="number" placeholder="Bilo koja"></div>
 <div><label>Sortiraj</label>
@@ -66,29 +63,28 @@ dialog::backdrop{background:#10182888}.formgrid{display:grid;grid-template-colum
 </section>
 
 <section class="panel">
-<h2 style="margin:0 0 8px;font-size:18px">Portali i izvori za pretragu</h2>
-<p class="muted" style="margin:0 0 12px">Brze veze ka portalima. Oglase za sada dodaješ ručno preko dugmeta „Dodaj oglas“.</p>
+<h3 style="margin-top:0">Portali i izvori za pretragu</h3>
 <div class="portalgrid">
-<a href="https://www.4zida.rs/" target="_blank" rel="noopener">4zida</a>
-<a href="https://www.halooglasi.com/nekretnine" target="_blank" rel="noopener">Halo oglasi</a>
-<a href="https://www.nekretnine.rs/" target="_blank" rel="noopener">Nekretnine.rs</a>
-<a href="https://cityexpert.rs/" target="_blank" rel="noopener">City Expert</a>
-<a href="https://www.indomio.rs/" target="_blank" rel="noopener">Indomio</a>
-<a href="https://nadjidom.com/" target="_blank" rel="noopener">Nađi dom</a>
-<a href="https://gohome.rs/" target="_blank" rel="noopener">GoHome</a>
-<a href="https://www.oglasi.rs/" target="_blank" rel="noopener">Oglasi.rs</a>
-<a href="https://sasomange.rs/" target="_blank" rel="noopener">Sasomange</a>
-<a href="https://www.kupujemprodajem.com/" target="_blank" rel="noopener">KupujemProdajem</a>
-<a href="https://www.svenekretnine.com/" target="_blank" rel="noopener">SveNekretnine</a>
-<a href="https://www.imovina.net/" target="_blank" rel="noopener">Imovina.net</a>
-<a href="https://srbija-nekretnine.org/" target="_blank" rel="noopener">Srbija Nekretnine</a>
-<a href="https://www.realitica.com/" target="_blank" rel="noopener">Realitica</a>
-<a href="https://www.mojkvadrat.rs/" target="_blank" rel="noopener">Moj Kvadrat</a>
-<a href="https://beobuild.rs/" target="_blank" rel="noopener">Beobuild</a>
-<a href="https://stanI.ai/" target="_blank" rel="noopener">stanI.ai</a>
-<a href="https://domko.rs/" target="_blank" rel="noopener">Domko</a>
+<a href="https://www.4zida.rs/" target="_blank">4zida</a>
+<a href="https://www.halooglasi.com/nekretnine" target="_blank">Halo oglasi</a>
+<a href="https://www.nekretnine.rs/" target="_blank">Nekretnine.rs</a>
+<a href="https://cityexpert.rs/" target="_blank">City Expert</a>
+<a href="https://www.indomio.rs/" target="_blank">Indomio</a>
+<a href="https://nadjidom.com/" target="_blank">Nađi dom</a>
+<a href="https://gohome.rs/" target="_blank">GoHome</a>
+<a href="https://www.oglasi.rs/" target="_blank">Oglasi.rs</a>
+<a href="https://sasomange.rs/" target="_blank">Sasomange</a>
+<a href="https://www.kupujemprodajem.com/" target="_blank">KupujemProdajem</a>
+<a href="https://www.svenekretnine.com/" target="_blank">SveNekretnine</a>
+<a href="https://www.imovina.net/" target="_blank">Imovina.net</a>
+<a href="https://srbija-nekretnine.org/" target="_blank">Srbija Nekretnine</a>
+<a href="https://www.realitica.com/" target="_blank">Realitica</a>
+<a href="https://www.mojkvadrat.rs/" target="_blank">Moj Kvadrat</a>
+<a href="https://beobuild.rs/" target="_blank">Beobuild</a>
+<a href="https://stanI.ai/" target="_blank">stanI.ai</a>
+<a href="https://domko.rs/" target="_blank">Domko</a>
 </div>
-<p class="small" style="margin:10px 0 0">Linkovi otvaraju portale — ne preuzimaju automatski njihove oglase.</p>
+<p class="small">Portali se otvaraju zasebno. Oglase trenutno unosiš ručno.</p>
 </section>
 
 <section class="stats">
@@ -99,36 +95,56 @@ dialog::backdrop{background:#10182888}.formgrid{display:grid;grid-template-colum
 </section>
 
 <div class="toolbar">
-<div><b>Moji oglasi</b><div class="muted">Prikazuju se samo stanovi. Duplikati se proveravaju prema linku oglasa.</div></div>
+<div><b>Moji oglasi</b><div class="muted">Prikazuju se samo stanovi. Duplikati se proveravaju prema linku.</div></div>
 <div class="actions" style="margin:0">
 <button onclick="openForm()">+ Dodaj oglas</button>
-<button class="secondary" onclick="document.getElementById('csv').click()">Uvezi CSV</button>
+<button class="secondary" onclick="$('csv').click()">Uvezi CSV</button>
 <button class="secondary" onclick="exportCSV()">Izvezi CSV</button>
-<input id="csv" type="file" accept=".csv,text/csv" hidden onchange="importCSV(event)">
+<input id="csv" type="file" accept=".csv" hidden onchange="importCSV(event)">
 </div>
 </div>
 
 <div id="list" class="list"></div>
-<p class="small" style="margin-top:18px">Podaci se čuvaju samo u ovom pregledaču na ovom uređaju. Ova verzija ne preuzima automatski oglase sa portala. Procena povoljnosti se računa prema oglasima koje si uneo za isto naselje. Za pouzdaniju procenu potrebno je dovoljno uporedivih oglasa.</p>
+<p class="small">Podaci se čuvaju u ovom pregledaču i na ovom uređaju. Pravni status, vlasništvo i tereti su podaci iz oglasa ili tvoje provere, a ne automatska provera katastra.</p>
 </main>
 
 <dialog id="dlg">
-<form id="entry" method="dialog">
+<form id="entry">
 <h2 style="margin-top:0">Dodaj stan</h2>
 <div class="formgrid">
 <div><label>Cena (€)</label><input name="price" type="number" min="1" required></div>
 <div><label>Lokacija / naselje</label><input name="area" required placeholder="npr. Zemun"></div>
 <div><label>Površina (m²)</label><input name="sqm" type="number" min="1" step=".1"></div>
-<div class="full"><label>Naslov oglasa</label><input name="title" required placeholder="Kratak opis nekretnine"></div>
+<div><label>Naslov oglasa</label><input name="title" required placeholder="Opis stana"></div>
 <div class="full"><label>Link originalnog oglasa</label><input name="url" type="url" required placeholder="https://..."></div>
-<div><label>Izvor</label>
+<div><label>Izvor / portal</label>
 <select name="source">
 <option value="">Izaberi portal</option>
-<option>4zida</option><option>Halo oglasi</option><option>Nekretnine.rs</option><option>City Expert</option><option>Indomio</option><option>Nađi dom</option><option>GoHome</option><option>Oglasi.rs</option><option>Sasomange</option><option>KupujemProdajem</option><option>SveNekretnine</option><option>Imovina.net</option><option>Srbija Nekretnine</option><option>Realitica</option><option>Moj Kvadrat</option><option>Beobuild</option><option>stanI.ai</option><option>Domko</option><option>Direktno od vlasnika</option><option>Agencija / drugi izvor</option>
+<option>4zida</option><option>Halo oglasi</option><option>Nekretnine.rs</option><option>City Expert</option><option>Indomio</option><option>Nađi dom</option><option>GoHome</option><option>Oglasi.rs</option><option>Sasomange</option><option>KupujemProdajem</option><option>SveNekretnine</option><option>Imovina.net</option><option>Srbija Nekretnine</option><option>Realitica</option><option>Moj Kvadrat</option><option>Beobuild</option><option>stanI.ai</option><option>Domko</option><option>Direktno od vlasnika</option><option>Drugo</option>
 </select></div>
-<div><label>Napomena</label><input name="note" placeholder="Zašto je zanimljivo?"></div>
+<div><label>Stanje stana</label>
+<select name="condition">
+<option value="">Nije poznato</option>
+<option>Renoviran</option><option>Održavan</option><option>Za renoviranje</option><option>Kompletno renoviranje</option>
+</select></div>
+<div><label>Sprat</label><input name="floor" placeholder="npr. 3"></div>
+<div><label>Ukupno spratova</label><input name="totalFloors" type="number" min="0" placeholder="npr. 5"></div>
+<div><label>Procena ulaganja (€)</label><input name="renovation" type="number" min="0" placeholder="npr. 12000"></div>
+<div><label>Pravni status</label>
+<select name="legal">
+<option value="">Nije poznato</option><option>Uknjižen</option><option>Neuknjižen</option><option>U postupku uknjižbe</option><option>Legalizacija u toku</option>
+</select></div>
+<div><label>Vlasništvo</label>
+<select name="ownership">
+<option value="">Nije poznato</option><option>1/1</option><option>Suvlasništvo</option><option>Drugo / proveriti</option>
+</select></div>
+<div><label>Tereti / hipoteka</label>
+<select name="burden">
+<option value="">Nije poznato</option><option>Bez poznatih tereta</option><option>Hipoteka</option><option>Drugi teret</option><option>Više tereta</option>
+</select></div>
+<div class="full"><label>Napomena / šta treba proveriti</label><textarea name="note" rows="2" placeholder="Stanje, dokumentacija, ulaganja, pregovori..."></textarea></div>
 </div>
-<div class="actions"><button type="submit">Sačuvaj stan</button><button type="button" class="secondary" onclick="dlg.close()">Otkaži</button></div>
+<div class="actions"><button type="submit">Sačuvaj stan</button><button type="button" class="secondary" onclick="$('dlg').close()">Otkaži</button></div>
 </form>
 </dialog>
 
@@ -143,49 +159,48 @@ function openForm(){$('dlg').showModal()}
 $('entry').addEventListener('submit',e=>{
 e.preventDefault();
 let d=Object.fromEntries(new FormData(e.target));
-d.type='Stan';
-let url=d.url.trim();
-if(items.some(x=>x.url===url)){alert('Ovaj link stana je već u evidenciji.');return}
-items.unshift({...d,id:crypto.randomUUID(),price:+d.price,sqm:+d.sqm||0,created:Date.now(),favorite:false});
+if(items.some(x=>x.url===d.url.trim())){alert('Ovaj link je već unet.');return}
+items.unshift({...d,id:crypto.randomUUID(),type:'Stan',price:+d.price,sqm:+d.sqm||0,renovation:+d.renovation||0,created:Date.now(),favorite:false});
 save();e.target.reset();$('dlg').close();
 });
 
-function normalizeArea(area){
-return String(area||'').trim().toLocaleLowerCase('sr');
+function norm(s){return String(s||'').trim().toLocaleLowerCase('sr')}
+function comparison(x){
+if(!x.sqm||!x.price)return null;
+let peers=items.filter(y=>y.id!==x.id&&norm(y.area)===norm(x.area)&&y.sqm>0&&y.price>0);
+if(peers.length<3)return null;
+let vals=peers.map(y=>y.price/y.sqm).sort((a,b)=>a-b);
+let n=vals.length,m=n%2?vals[(n-1)/2]:(vals[n/2-1]+vals[n/2])/2;
+return {median:m,diff:(m-x.price/x.sqm)/m*100,count:n};
 }
-
-function getComparison(item){
-if(!item.sqm||!item.price)return null;
-let comparable=items.filter(x=>
-x.id!==item.id &&
-normalizeArea(x.area)===normalizeArea(item.area) &&
-x.sqm>0 && x.price>0
-);
-if(comparable.length<3)return null;
-let values=comparable.map(x=>x.price/x.sqm).sort((a,b)=>a-b);
-let mid=Math.floor(values.length/2);
-let median=values.length%2?values[mid]:(values[mid-1]+values[mid])/2;
-let current=item.price/item.sqm;
-let difference=(median-current)/median*100;
-return {median,difference,count:comparable.length};
+function rank(x){
+let c=comparison(x);
+if(!c)return {label:'Nema dovoljno podataka',cls:'unknown',level:0,c:null};
+if(c.diff>=15)return {label:'Odlična prilika',cls:'great',level:3,c};
+if(c.diff>=5)return {label:'Vredi proveriti',cls:'check',level:2,c};
+return {label:'Običan oglas',cls:'normal',level:1,c};
 }
-
-function getRank(item){
-let c=getComparison(item);
-if(!c)return {label:'Nema dovoljno podataka',className:'unknown',comparison:null,level:0};
-if(c.difference>=15)return {label:'Odlična prilika',className:'great',comparison:c,level:3};
-if(c.difference>=5)return {label:'Vredi proveriti',className:'check',comparison:c,level:2};
-return {label:'Običan oglas',className:'normal',comparison:c,level:1};
+function risk(x){
+let r=[];
+if(x.legal&&x.legal!=='Uknjižen')r.push('Pravni status zahteva dodatnu proveru');
+if(x.legal==='')r.push('Pravni status nije poznat');
+if(x.ownership==='Suvlasništvo'||x.ownership==='Drugo / proveriti')r.push('Proveriti vlasništvo i udeo');
+if(x.ownership==='')r.push('Vlasništvo nije navedeno');
+if(['Hipoteka','Drugi teret','Više tereta'].includes(x.burden))r.push('Proveriti terete u katastru');
+if(!x.burden)r.push('Tereti nisu provereni / nisu navedeni');
+return r;
 }
-
+function conditionText(x){
+if(x.condition==='Kompletno renoviranje')return 'Potrebno kompletno renoviranje';
+if(x.condition==='Za renoviranje')return 'Potrebna ulaganja';
+return '';
+}
 function render(){
 let a=$('area').value.toLowerCase(),max=+$('max').value||Infinity,min=+$('minarea').value||0;
-let arr=items.filter(x=>(!a||x.area.toLowerCase().includes(a))&&x.price<=max&&x.sqm>=min);
-
+let arr=items.filter(x=>(!a||String(x.area).toLowerCase().includes(a))&&x.price<=max&&x.sqm>=min);
 if($('sort').value==='cheap')arr.sort((x,y)=>x.price-y.price);
 if($('sort').value==='sqm')arr.sort((x,y)=>(x.sqm?x.price/x.sqm:Infinity)-(y.sqm?y.price/y.sqm:Infinity));
-if($('sort').value==='deal')arr.sort((x,y)=>getRank(y).level-getRank(x).level);
-
+if($('sort').value==='deal')arr.sort((x,y)=>rank(y).level-rank(x).level);
 $('count').textContent=items.length;
 $('under').textContent=items.filter(x=>x.price<=200000).length;
 $('saved').textContent=items.filter(x=>x.favorite).length;
@@ -193,55 +208,55 @@ let valid=items.filter(x=>x.sqm>0);
 $('avg').textContent=valid.length?Math.round(valid.reduce((s,x)=>s+x.price/x.sqm,0)/valid.length).toLocaleString('sr-RS')+' €/m²':'—';
 
 $('list').innerHTML=arr.length?arr.map(x=>{
-let rank=getRank(x);
-let comparison=rank.comparison?
-`Prosek uporedivih oglasa: ${Math.round(rank.comparison.median).toLocaleString('sr-RS')} €/m² · ${rank.comparison.difference>=0?rank.comparison.difference.toFixed(1)+'% ispod':Math.abs(rank.comparison.difference).toFixed(1)+'% iznad'} · ${rank.comparison.count} oglasa`:
-'Za procenu su potrebna najmanje 3 druga oglasa iz istog naselja sa unetom površinom i cenom.';
+let r=rank(x),c=r.c,risks=risk(x);
+let comparisonText=c?`Medijana u naselju: ${Math.round(c.median).toLocaleString('sr-RS')} €/m² · ${c.diff>=0?c.diff.toFixed(1)+'% ispod':Math.abs(c.diff).toFixed(1)+'% iznad'} · ${c.count} uporedivih oglasa`:'Za poređenje su potrebna najmanje 3 druga oglasa iz istog naselja.';
+let investment=x.renovation?`Procena ulaganja: ${x.renovation.toLocaleString('sr-RS')} € · Ukupno sa kupovinom: ${(x.price+x.renovation).toLocaleString('sr-RS')} €`:'Ulaganja nisu procenjena.';
 return `<article class="listing">
 <div class="topline"><div class="price">${x.price.toLocaleString('sr-RS')} €</div><span class="tag">Stan</span></div>
 <h3>${esc(x.title)}</h3>
 <div class="muted">📍 ${esc(x.area)} ${x.source?'· '+esc(x.source):''}</div>
 <div class="meta"><span>${x.sqm?x.sqm+' m²':'Površina nije navedena'}</span><span>${x.sqm?Math.round(x.price/x.sqm).toLocaleString('sr-RS')+' €/m²':''}</span><span>${new Date(x.created).toLocaleDateString('sr-RS')}</span></div>
-<div><span class="rank ${rank.className}">${rank.label}</span></div>
-<div class="comparison">${comparison}</div>
+<span class="rank ${r.cls}">${r.label}</span>
+<div class="comparison">${comparisonText}</div>
+<div class="comparison">Stanje: ${esc(x.condition||'Nije poznato')} · Sprat: ${esc(x.floor||'?')}${x.totalFloors?' / '+esc(x.totalFloors):''}</div>
+<div class="comparison">${investment}</div>
+<div class="comparison">Uknjižba: ${esc(x.legal||'Nije poznato')} · Vlasništvo: ${esc(x.ownership||'Nije poznato')} · Tereti: ${esc(x.burden||'Nije poznato')}</div>
+${conditionText(x)?`<div class="warning">${conditionText(x)}</div>`:''}
+${risks.length?`<div class="warning">${risks.map(esc).join(' · ')}</div>`:'<div class="good">Nema unetih upozorenja — to nije potvrda pravne ispravnosti.</div>'}
 ${x.note?`<div class="muted">${esc(x.note)}</div>`:''}
 <div class="actions"><a href="${esc(x.url)}" target="_blank" rel="noopener">Otvori originalni oglas ↗</a>
 <button class="secondary" onclick="toggleFav('${x.id}')">${x.favorite?'★ Sačuvano':'☆ Sačuvaj'}</button>
-<button class="danger" onclick="removeItem('${x.id}')">Obriši</button></div></article>`;
-}).join(''):'<div class="empty">Nema stanova koji odgovaraju filterima.<br>Dodaj stan ili uvezi CSV da započneš evidenciju.</div>';
+<button class="danger" onclick="removeItem('${x.id}')">Obriši</button></div>
+</article>`;
+}).join(''):'<div class="empty">Nema stanova koji odgovaraju filterima.<br>Dodaj stan ili uvezi CSV.</div>';
 }
-
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toggleFav(id){let x=items.find(x=>x.id===id);x.favorite=!x.favorite;save()}
-function removeItem(id){if(confirm('Obrisati ovaj stan iz evidencije?')){items=items.filter(x=>x.id!==id);save()}}
+function removeItem(id){if(confirm('Obrisati ovaj stan?')){items=items.filter(x=>x.id!==id);save()}}
 function resetFilters(){$('area').value='';$('max').value=200000;$('minarea').value='';$('sort').value='new';render()}
 
 function exportCSV(){
-let head=['type','price','area','sqm','title','url','source','note'];
-let rows=[head.join(',')].concat(items.map(x=>head.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(',')));
+let keys=['type','price','area','sqm','title','url','source','condition','floor','totalFloors','renovation','legal','ownership','burden','note'];
+let rows=[keys.join(',')].concat(items.map(x=>keys.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(',')));
 let blob=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lovac-stanovi.csv';a.click();URL.revokeObjectURL(a.href)
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lovac-stanovi.csv';a.click();URL.revokeObjectURL(a.href);
 }
-
 function importCSV(ev){
 let f=ev.target.files[0];if(!f)return;
-let r=new FileReader();
-r.onload=()=>{
-let lines=String(r.result).split(/\r?\n/).filter(Boolean);
-let head=lines.shift().split(',').map(x=>x.trim().toLowerCase());let n=0;
+let reader=new FileReader();
+reader.onload=()=>{
+let lines=String(reader.result).split(/\r?\n/).filter(Boolean),head=lines.shift().split(',').map(x=>x.trim().toLowerCase()),n=0;
 for(let line of lines){
 let vals=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];
 vals=vals.map(v=>v.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'));
 let d=Object.fromEntries(head.map((h,i)=>[h,vals[i]||'']));
 if(!d.url||items.some(x=>x.url===d.url))continue;
-items.push({id:crypto.randomUUID(),type:'Stan',price:+d.price||0,area:d.area||'',sqm:+d.sqm||0,title:d.title||'Uvezen oglas',url:d.url,source:d.source||'CSV',note:d.note||'',created:Date.now(),favorite:false});
-n++;
+items.push({...d,id:crypto.randomUUID(),type:'Stan',price:+d.price||0,sqm:+d.sqm||0,renovation:+d.renovation||0,created:Date.now(),favorite:false});n++;
 }
-save();alert('Uvezeno oglasa: '+n)
+save();alert('Uvezeno oglasa: '+n);
 };
-r.readAsText(f);ev.target.value='';
+reader.readAsText(f);ev.target.value='';
 }
-
 render();
 </script>
 </body>
