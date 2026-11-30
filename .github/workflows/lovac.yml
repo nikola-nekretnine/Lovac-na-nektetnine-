@@ -1,3 +1,4 @@
+
 name: Lovac - automatska pretraga
 
 on:
@@ -15,25 +16,24 @@ jobs:
       - name: Preuzmi projekat
         uses: actions/checkout@v4
 
-      - name: Pokreni pretragu stanova
+      - name: Pokreni Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Pretraži javne oglase
         run: |
           mkdir -p data
           cat > search.mjs <<'EOF'
           const url = "https://nekretninenaprodaju.rs/mcp";
-          const headers = {
-            "Content-Type": "application/json",
-            "Accept": "application/json, text/event-stream"
-          };
 
           async function rpc(id, method, params = {}) {
             const response = await fetch(url, {
               method: "POST",
-              headers,
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream"
+              },
               body: JSON.stringify({
                 jsonrpc: "2.0",
                 id,
@@ -42,18 +42,17 @@ jobs:
               })
             });
 
+            const body = await response.text();
+
             if (!response.ok) {
-              throw new Error("MCP greška: " + response.status);
+              throw new Error("HTTP " + response.status + ": " + body.slice(0, 500));
             }
 
-            const body = await response.text();
             let data;
-
             try {
               data = JSON.parse(body);
             } catch {
-              const line = body.split("\n")
-                .find(x => x.startsWith("data: "));
+              const line = body.split("\n").find(x => x.startsWith("data: "));
               if (!line) throw new Error("Neispravan odgovor izvora");
               data = JSON.parse(line.slice(6));
             }
@@ -61,80 +60,144 @@ jobs:
             if (data.error) {
               throw new Error(JSON.stringify(data.error));
             }
+
             return data.result;
           }
 
-          const init = await rpc(1, "initialize", {
-            protocolVersion: "2025-11-25",
-            capabilities: {},
-            clientInfo: {
-              name: "lovac-nekretnine",
-              version: "1.0.0"
-            }
-          });
-
-          const tools = await rpc(2, "tools/list");
-          const searchTool = tools.tools.find(
-            t => t.name === "search_properties"
-          );
-
-          if (!searchTool) {
-            throw new Error("Pretraga nije dostupna");
-          }
-
-          const filters = {
-            targetMarket: "RS",
-            transactionType: "sale",
-            propertyType: "apartment",
-            citySlug: "beograd",
-            priceMax: 200000,
-            limit: 20
-          };
-
-          let cursor;
-          let listings = [];
-
-          for (let page = 0; page < 5; page++) {
-            const args = { ...filters };
-            if (cursor) args.cursor = cursor;
-
-            const result = await rpc(3 + page, "tools/call", {
-              name: "search_properties",
+          async function callTool(id, name, args) {
+            const result = await rpc(id, "tools/call", {
+              name,
               arguments: args
             });
 
             if (result.isError) {
-              throw new Error("Izvor je prijavio grešku");
+              throw new Error(name + ": " + JSON.stringify(result));
             }
 
-            const data = result.structuredContent;
-            if (!data) {
-              throw new Error("Nema podataka u odgovoru");
+            if (result.structuredContent) {
+              return result.structuredContent;
             }
 
-            listings.push(...(data.listings || []));
-            cursor = data.nextCursor;
-            if (!cursor) break;
+            const textPart = result.content?.find(x => x.type === "text");
+            if (textPart?.text) {
+              return JSON.parse(textPart.text);
+            }
+
+            throw new Error("Izvor nije vratio očekivane podatke za " + name);
           }
 
-          const output = {
-            updatedAt: new Date().toISOString(),
-            source: "nekretninenaprodaju.rs",
-            listings
-          };
+          async function main() {
+            await rpc(1, "initialize", {
+              protocolVersion: "2025-11-25",
+              capabilities: {},
+              clientInfo: {
+                name: "lovac-nekretnine",
+                version: "2.0.0"
+              }
+            });
 
-          const fs = await import("node:fs/promises");
-          await fs.writeFile(
-            "data/oglasi.json",
-            JSON.stringify(output, null, 2)
-          );
+            const tools = await rpc(2, "tools/list");
+            const names = (tools.tools || []).map(t => t.name);
 
-          console.log("Pronađeno oglasa:", listings.length);
+            if (!names.includes("get_locations_autocomplete") ||
+                !names.includes("search_properties")) {
+              throw new Error("Izvor ne nudi potrebne alate za pretragu");
+            }
+
+            const locationData = await callTool(
+              3,
+              "get_locations_autocomplete",
+              {
+                q: "Beograd",
+                countryCode: "RS",
+                limit: 10
+              }
+            );
+
+            const locations = locationData.locations || [];
+            const city = locations.find(x =>
+              String(x.name || x.label || "").toLowerCase() === "beograd"
+            ) || locations[0];
+
+            if (!city) {
+              throw new Error("Izvor nije pronašao lokaciju Beograd");
+            }
+
+            const filters = {
+              targetMarket: "RS",
+              transactionType: "sale",
+              propertyType: "apartment",
+              priceMax: 200000,
+              limit: 20
+            };
+
+            if (city.citySlug) {
+              filters.citySlug = city.citySlug;
+            } else if (city.slug) {
+              filters.citySlug = city.slug;
+            } else if (city.id) {
+              filters.locationId = city.id;
+            } else {
+              throw new Error("Lokacija je pronađena, ali nema prepoznatljiv identifikator: " +
+                JSON.stringify(city));
+            }
+
+            let cursor;
+            let listings = [];
+            let total = null;
+
+            for (let page = 0; page < 5; page++) {
+              const args = { ...filters };
+              if (cursor) args.cursor = cursor;
+
+              const result = await callTool(
+                4 + page,
+                "search_properties",
+                args
+              );
+
+              if (!Array.isArray(result.listings)) {
+                throw new Error("Odgovor pretrage nema listu oglasa");
+              }
+
+              listings.push(...result.listings);
+              total = result.total ?? total;
+              cursor = result.nextCursor;
+
+              if (!cursor) break;
+            }
+
+            const output = {
+              updatedAt: new Date().toISOString(),
+              source: "nekretninenaprodaju.rs",
+              searchLocation: city,
+              totalOnSource: total,
+              foundInThisRun: listings.length,
+              status: "success",
+              listings
+            };
+
+            const fs = await import("node:fs/promises");
+            await fs.writeFile(
+              "data/oglasi.json",
+              JSON.stringify(output, null, 2)
+            );
+
+            console.log("Lokacija:", city.name || city.label);
+            console.log("Pronađeno u ovoj pretrazi:", listings.length);
+            console.log("Ukupno na izvoru:", total);
+          }
+
+          main().catch(error => {
+            console.error("GREŠKA PRETRAGE:", error);
+            process.exit(1);
+          });
           EOF
 
           node search.mjs
 
       - name: Sačuvaj rezultate
+        if: success()
         run: |
           git config user.name "Lovac Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
