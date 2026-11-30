@@ -127,7 +127,7 @@ jobs:
               targetMarket: "RS",
               transactionType: "sale",
               propertyType: "apartment",
-              priceMax: 200000,
+              
               limit: 20
             };
 
