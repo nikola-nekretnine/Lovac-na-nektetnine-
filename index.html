@@ -1,0 +1,91 @@
+
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lovac na nekretnine — Beograd</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#182230;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+h1{font-size:25px;margin:0 0 5px}.muted{color:#667085;font-size:13px}
+.pill{background:#e8f2ff;color:#175cd3;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.panel,.stat,.listing{background:white;border:1px solid #e4e7ec;border-radius:14px}
+.panel{padding:16px;margin-bottom:16px}.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;color:#475467;margin-bottom:5px}input,select,textarea{width:100%;padding:10px;border:1px solid #d0d5dd;border-radius:9px;background:white;font:inherit;font-size:14px}
+button{border:0;border-radius:9px;padding:10px 14px;background:#175cd3;color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#eef2f6;color:#344054}button.danger{background:#fff0f0;color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:14px}.stat strong{font-size:24px;display:block}.stat span{font-size:12px;color:#667085}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.listing{padding:15px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.price{font-size:20px;font-weight:800}.tag{font-size:11px;padding:5px 8px;border-radius:99px;background:#ecfdf3;color:#027a48;font-weight:700}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:#475467;font-size:13px;margin:10px 0}
+.listing h3{font-size:16px;margin:8px 0}.listing a{color:#175cd3;text-decoration:none;font-size:13px;font-weight:650}
+.empty{text-align:center;padding:35px;color:#667085;background:white;border:1px dashed #cbd5e1;border-radius:14px}
+dialog{border:0;border-radius:15px;max-width:560px;width:calc(100% - 24px);padding:20px;box-shadow:0 20px 60px #0003}
+dialog::backdrop{background:#10182888}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+.small{font-size:11px;color:#667085;line-height:1.5}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.list{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.wrap{padding:14px}}
+</style></head>
+<body><main class="wrap">
+<header><div><h1>🏠 Lovac na nekretnine</h1><div class="muted">Praćenje povoljnih stanova · Beograd i okolina</div></div><span class="pill">MVP · lokalna verzija</span></header>
+<section class="panel">
+ <div class="filters">
+   <div><label>Lokacija / naselje</label><input id="area" placeholder="npr. Zemun, Batajnica"></div>
+  <div><label>Maksimalna cena (€)</label><input id="max" type="number" value="200000"></div>
+  <div><label>Minimalna površina (m²)</label><input id="minarea" type="number" placeholder="Bilo koja"></div>
+  <div><label>Sortiraj</label><select id="sort"><option value="new">Najnovije dodato</option><option value="cheap">Najniža cena</option><option value="sqm">Najniža cena/m²</option></select></div>
+ </div>
+ <div class="actions"><button onclick="render()">Primeni filtere</button><button class="secondary" onclick="resetFilters()">Poništi</button></div>
+</section>
+<section class="stats">
+ <div class="stat"><strong id="count">0</strong><span>Stanova u evidenciji</span></div>
+ <div class="stat"><strong id="under">0</strong><span>Do 200.000 €</span></div>
+ <div class="stat"><strong id="saved">0</strong><span>Sačuvano / zanimljivo</span></div>
+ <div class="stat"><strong id="avg">—</strong><span>Prosečna cena po m²</span></div>
+</section>
+<div class="toolbar"><div><b>Moji oglasi</b><div class="muted">Prikazuju se samo stanovi. Duplikati se proveravaju prema linku oglasa.</div></div><div class="actions" style="margin:0"><button onclick="openForm()">+ Dodaj oglas</button><button class="secondary" onclick="document.getElementById('csv').click()">Uvezi CSV</button><button class="secondary" onclick="exportCSV()">Izvezi CSV</button><input id="csv" type="file" accept=".csv,text/csv" hidden onchange="importCSV(event)"></div></div>
+<div id="list" class="list"></div>
+<p class="small" style="margin-top:18px">Podaci se čuvaju samo u ovom pregledaču na ovom uređaju. Ova početna verzija ne preuzima automatski oglase sa portala. Za automatsko praćenje povezaćemo dozvoljene izvore: zvanične API/feed integracije ili obaveštenja o sačuvanim pretragama koje portali šalju e-poštom. Nećemo zaobilaziti zabrane automatizovanog preuzimanja sadržaja.</p>
+</main>
+<dialog id="dlg"><form id="entry" method="dialog">
+<h2 style="margin-top:0">Dodaj stan</h2>
+<div class="formgrid">
+<div><label>Cena (€)</label><input name="price" type="number" min="1" required></div>
+<div><label>Lokacija / naselje</label><input name="area" required placeholder="npr. Zemun"></div>
+<div><label>Površina (m²)</label><input name="sqm" type="number" min="1" step=".1"></div>
+<div class="full"><label>Naslov oglasa</label><input name="title" required placeholder="Kratak opis nekretnine"></div>
+<div class="full"><label>Link originalnog oglasa</label><input name="url" type="url" required placeholder="https://..."></div>
+<div><label>Izvor</label><input name="source" placeholder="npr. Halo oglasi"></div>
+<div><label>Napomena</label><input name="note" placeholder="Zašto je zanimljivo?"></div>
+</div>
+<div class="actions"><button type="submit">Sačuvaj stan</button><button type="button" class="secondary" onclick="dlg.close()">Otkaži</button></div>
+</form></dialog>
+<script>
+const KEY='lovac-nekretnine-v1';let items=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function openForm(){$('dlg').showModal()}
+$('entry').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.type='Stan';let url=d.url.trim();if(items.some(x=>x.url===url)){alert('Ovaj link stana je već u evidenciji.');return}
+items.unshift({...d,id:crypto.randomUUID(),price:+d.price,sqm:+d.sqm||0,created:Date.now(),favorite:false});save();e.target.reset();$('dlg').close();});
+function render(){
+ let a=$('area').value.toLowerCase(),max=+$('max').value||Infinity,min=+$('minarea').value||0;
+ let arr=items.filter(x=>(!a||x.area.toLowerCase().includes(a))&&x.price<=max&&x.sqm>=min);
+ if($('sort').value==='cheap')arr.sort((x,y)=>x.price-y.price);
+ if($('sort').value==='sqm')arr.sort((x,y)=>(x.sqm?x.price/x.sqm:Infinity)-(y.sqm?y.price/y.sqm:Infinity));
+ $('count').textContent=items.length;$('under').textContent=items.filter(x=>x.price<=200000).length;$('saved').textContent=items.filter(x=>x.favorite).length;
+ let valid=items.filter(x=>x.sqm>0);$('avg').textContent=valid.length?Math.round(valid.reduce((s,x)=>s+x.price/x.sqm,0)/valid.length).toLocaleString('sr-RS')+' €/m²':'—';
+ $('list').innerHTML=arr.length?arr.map(x=>`<article class="listing"><div class="topline"><div class="price">${x.price.toLocaleString('sr-RS')} €</div><span class="tag">Stan</span></div><h3>${esc(x.title)}</h3><div class="muted">📍 ${esc(x.area)} ${x.source?'· '+esc(x.source):''}</div><div class="meta"><span>${x.sqm?x.sqm+' m²':'Površina nije navedena'}</span><span>${x.sqm?Math.round(x.price/x.sqm).toLocaleString('sr-RS')+' €/m²':''}</span><span>${new Date(x.created).toLocaleDateString('sr-RS')}</span></div>${x.note?`<div class="muted">${esc(x.note)}</div>`:''}<div class="actions"><a href="${esc(x.url)}" target="_blank" rel="noopener">Otvori originalni oglas ↗</a><button class="secondary" onclick="toggleFav('${x.id}')">${x.favorite?'★ Sačuvano':'☆ Sačuvaj'}</button><button class="danger" onclick="removeItem('${x.id}')">Obriši</button></div></article>`).join(''):'<div class="empty">Nema stanova koji odgovaraju filterima.<br>Dodaj stan ili uvezi CSV da započneš evidenciju.</div>';
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleFav(id){let x=items.find(x=>x.id===id);x.favorite=!x.favorite;save()}
+function removeItem(id){if(confirm('Obrisati ovaj stan iz evidencije?')){items=items.filter(x=>x.id!==id);save()}}
+function resetFilters(){$('area').value='';$('max').value=200000;$('minarea').value='';$('sort').value='new';render()}
+function exportCSV(){let head=['type','price','area','sqm','title','url','source','note'];let rows=[head.join(',')].concat(items.map(x=>head.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(',')));let blob=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lovac-stanovi.csv';a.click();URL.revokeObjectURL(a.href)}
+function importCSV(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let lines=String(r.result).split(/\r?\n/).filter(Boolean);let head=lines.shift().split(',').map(x=>x.trim().toLowerCase());let n=0;for(let line of lines){let vals=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];vals=vals.map(v=>v.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'));let d=Object.fromEntries(head.map((h,i)=>[h,vals[i]||'']));if(!d.url||items.some(x=>x.url===d.url))continue;items.push({id:crypto.randomUUID(),type:'Stan',price:+d.price||0,area:d.area||'',sqm:+d.sqm||0,title:d.title||'Uvezen oglas',url:d.url,source:d.source||'CSV',note:d.note||'',created:Date.now(),favorite:false});n++}save();alert('Uvezeno oglasa: '+n)};r.readAsText(f);ev.target.value=''}
+render();
+</script></body></html>
+  
